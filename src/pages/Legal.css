@@ -1,0 +1,116 @@
+.legal-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.legal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--border, #e5e7eb);
+}
+
+.legal-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-main, #111827);
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.legal-back:hover {
+  background: var(--bg-secondary, #f9fafb);
+  border-color: var(--primary, #4caf50);
+  color: var(--primary, #4caf50);
+}
+
+.legal-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-1, #111827);
+  margin-bottom: 0.25rem;
+}
+
+.legal-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.legal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.legal-content section {
+  background: white;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 16px;
+  padding: 1.75rem;
+}
+
+.legal-content h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary, #4caf50);
+  margin-bottom: 0.875rem;
+}
+
+.legal-content p {
+  font-size: 0.95rem;
+  color: var(--text-secondary, #374151);
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+.legal-content p:last-child { margin-bottom: 0; }
+
+.legal-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.legal-content ul li {
+  font-size: 0.95rem;
+  color: var(--text-secondary, #374151);
+  padding-left: 1.25rem;
+  position: relative;
+  line-height: 1.6;
+}
+
+.legal-content ul li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--primary, #4caf50);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.legal-content a {
+  color: var(--primary, #4caf50);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal-content a:hover { text-decoration: underline; }
+
+.legal-content strong {
+  color: var(--text-1, #111827);
+  font-weight: 700;
+}

@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Brand Colors */
+  --primary: #4CAF7D;
+  --primary-dark: #2D7A52;
+  --primary-light: #EDF7F1;
+  --primary-hover: #3D9E6D;
+  --accent-orange: #FF7043;
+  --accent-yellow: #FFD25D;
+  --accent-red: #FF4C4C;
+
+  /* Neutrals */
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAF9;
+  --border: #E8EEE9;
+  --border-hover: #C3D9CB;
+
+  /* Text */
+  --text-1: #1A2E22;
+  --text-2: #4A6557;
+  --text-muted: #9EB5A5;
+  --text-on-primary: #FFFFFF;
+
+  /* Sidebar */
+  --sidebar-w: 260px;
+  --sidebar-collapsed: 72px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(26, 46, 34, 0.06);
+  --shadow-md: 0 4px 16px rgba(26, 46, 34, 0.10);
+  --shadow-lg: 0 8px 32px rgba(26, 46, 34, 0.14);
+  --shadow-card: 0 2px 12px rgba(26, 46, 34, 0.07);
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 9999px;
+
+  /* Transitions */
+  --t-fast: all 0.15s ease;
+  --t-mid: all 0.25s ease;
+  --t-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Dark Theme (User App) ──────────────────────────────── */
+[data-theme="dark"] {
+  --bg: #0f1a13;
+  --surface: #162019;
+  --surface-2: #1c2b20;
+  --border: #2a3d2e;
+  --border-hover: #3d5c42;
+
+  --text-1: #f0faf3;          /* near-white — headings, primary labels  */
+  --text-2: #c8e6cd;          /* light green-grey — body, nav labels    */
+  --text-muted: #8db898;      /* visible muted — placeholders, sub-text */
+  --text-on-primary: #ffffff;
+  
+  --primary-light: rgba(76, 175, 125, 0.15);
+
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Ensure light mode logout hover uses correct bg */
+[data-theme="dark"] .logout-btn:hover {
+  background: rgba(255, 76, 76, 0.15) !important;
+}
+
+[data-theme="dark"] .topbar-search:focus-within {
+  background: var(--surface-2);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-1);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { border: none; background: none; cursor: pointer; font-family: inherit; }
+img { max-width: 100%; display: block; }
+input, select, textarea { font-family: inherit; border: none; outline: none; }
+
+/* ─── App Shell ─────────────────────────────────────────────── */
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+.main-content {
+  grid-column: 2;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+/* ─── Utilities ──────────────────────────────────────────────── */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+
+/* ─── Scrollbars ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ─── Page Shell ─────────────────────────────────────────────── */
+.page { padding: 32px 40px; }
+.page-header { margin-bottom: 32px; }
+.page-title { font-size: 28px; font-weight: 800; color: var(--text-1); }
+.page-subtitle { font-size: 15px; color: var(--text-muted); margin-top: 4px; }
+
+/* ─── Section ────────────────────────────────────────────────── */
+.section { margin-bottom: 40px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.section-title { font-size: 20px; font-weight: 700; }
+.see-all-btn { font-size: 14px; color: var(--primary); font-weight: 600; transition: var(--t-fast); }
+.see-all-btn:hover { color: var(--primary-dark); }
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  :root { --sidebar-w: var(--sidebar-collapsed); }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .main-content { grid-column: 1; }
+  .page { padding: 20px 16px 100px; }
+}

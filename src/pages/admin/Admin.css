@@ -1,0 +1,926 @@
+/* ═══════════════════════════════════════════════
+   Admin Dashboard — Premium Dark Theme
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --ad-bg: #0b0e14;
+  --ad-surface: #141820;
+  --ad-surface-2: #1c2230;
+  --ad-border: rgba(255, 255, 255, 0.07);
+  --ad-primary: #4ade80;
+  --ad-primary-dim: rgba(74, 222, 128, 0.12);
+  --ad-primary-dark: #22c55e;
+  --ad-accent: #38bdf8;
+  --ad-accent-dim: rgba(56, 189, 248, 0.12);
+  --ad-danger: #f87171;
+  --ad-danger-dim: rgba(248, 113, 113, 0.12);
+  --ad-warning: #fbbf24;
+  --ad-warning-dim: rgba(251, 191, 36, 0.12);
+  --ad-text-1: #f1f5f9;
+  --ad-text-2: #94a3b8;
+  --ad-text-3: #475569;
+  --ad-sidebar-w: 260px;
+  --ad-radius: 14px;
+  --ad-radius-sm: 8px;
+  --ad-transition: 0.2s ease;
+  --ad-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --ad-glow: 0 0 20px rgba(74, 222, 128, 0.15);
+}
+
+/* ── Reset & Base ─────────────────────────────── */
+.admin-root {
+  display: flex;
+  min-height: 100vh;
+  background: var(--ad-bg);
+  color: var(--ad-text-1);
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Sidebar ──────────────────────────────────── */
+.admin-sidebar {
+  width: var(--ad-sidebar-w);
+  background: var(--ad-surface);
+  border-right: 1px solid var(--ad-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 100;
+  transition: transform var(--ad-transition);
+}
+
+.admin-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 24px 24px;
+  border-bottom: 1px solid var(--ad-border);
+}
+
+.admin-sidebar-logo-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--ad-primary-dim);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ad-primary);
+}
+
+.admin-sidebar-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar-logo-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ad-text-1);
+  line-height: 1;
+}
+
+.admin-sidebar-logo-sub {
+  font-size: 11px;
+  color: var(--ad-text-3);
+  margin-top: 2px;
+}
+
+.admin-nav {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.admin-nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ad-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 8px 12px 4px;
+  margin-top: 8px;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--ad-radius-sm);
+  color: var(--ad-text-2);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--ad-transition);
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+}
+
+.admin-nav-link:hover {
+  background: var(--ad-surface-2);
+  color: var(--ad-text-1);
+}
+
+.admin-nav-link.active {
+  background: var(--ad-primary-dim);
+  color: var(--ad-primary);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.admin-nav-link .nav-badge {
+  margin-left: auto;
+  background: var(--ad-primary-dim);
+  color: var(--ad-primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.admin-sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid var(--ad-border);
+}
+
+.admin-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--ad-radius-sm);
+  color: var(--ad-danger);
+  background: var(--ad-danger-dim);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ad-transition);
+}
+
+.admin-logout-btn:hover {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+/* ── Main Content Area ────────────────────────── */
+.admin-main {
+  margin-left: var(--ad-sidebar-w);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--ad-border);
+  background: var(--ad-surface);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.admin-topbar-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ad-text-1);
+}
+
+.admin-topbar-breadcrumb {
+  font-size: 12px;
+  color: var(--ad-text-3);
+  margin-top: 2px;
+}
+
+.admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ad-surface-2);
+  border: 1px solid var(--ad-border);
+  border-radius: 999px;
+  padding: 6px 14px 6px 6px;
+  font-size: 13px;
+  color: var(--ad-text-2);
+}
+
+.admin-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ad-primary-dim);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ad-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-content {
+  padding: 32px;
+  flex: 1;
+}
+
+/* ── Stat Cards ───────────────────────────────── */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.admin-card {
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  border-radius: var(--ad-radius);
+  padding: 32px;
+  box-shadow: var(--ad-shadow);
+  position: relative;
+  overflow: visible;
+}
+
+.admin-stat-card {
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  border-radius: var(--ad-radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all var(--ad-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-color, var(--ad-primary));
+  opacity: 0.7;
+}
+
+.admin-stat-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+  box-shadow: var(--ad-shadow);
+}
+
+.admin-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--icon-bg, var(--ad-primary-dim));
+  color: var(--card-color, var(--ad-primary));
+}
+
+.admin-stat-label {
+  font-size: 12px;
+  color: var(--ad-text-3);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ad-text-1);
+  line-height: 1;
+}
+
+.admin-stat-sub {
+  font-size: 12px;
+  color: var(--ad-text-2);
+}
+
+/* ── Table ────────────────────────────────────── */
+.admin-table-card {
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  border-radius: var(--ad-radius);
+  overflow-x: auto;
+}
+
+.admin-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--ad-border);
+}
+
+.admin-table-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ad-text-1);
+}
+
+.admin-search-input {
+  background: var(--ad-surface-2);
+  border: 1px solid var(--ad-border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: var(--ad-text-1);
+  font-size: 13.5px;
+  width: 240px;
+  outline: none;
+  transition: all var(--ad-transition);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.admin-search-input::placeholder { color: var(--ad-text-3); }
+.admin-search-input:focus { 
+  border-color: var(--ad-primary); 
+  background: var(--ad-surface);
+  box-shadow: 0 0 0 3px var(--ad-primary-dim);
+}
+
+table.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.admin-table th {
+  padding: 12px 24px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ad-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-bottom: 1px solid var(--ad-border);
+  background: rgba(255,255,255,0.02);
+}
+
+table.admin-table td {
+  padding: 14px 24px;
+  font-size: 14px;
+  color: var(--ad-text-2);
+  border-bottom: 1px solid var(--ad-border);
+}
+
+table.admin-table tbody tr:last-child td { border-bottom: none; }
+
+table.admin-table tbody tr:hover td { background: var(--ad-surface-2); }
+
+.admin-table-img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--ad-radius-sm);
+  border: 1px solid var(--ad-border);
+}
+
+/* ── Badges ───────────────────────────────────── */
+.ad-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.ad-badge.green  { background: var(--ad-primary-dim); color: var(--ad-primary); border: 1px solid rgba(74,222,128,0.25); }
+.ad-badge.blue   { background: var(--ad-accent-dim); color: var(--ad-accent); border: 1px solid rgba(56,189,248,0.25); }
+.ad-badge.yellow { background: var(--ad-warning-dim); color: var(--ad-warning); border: 1px solid rgba(251,191,36,0.25); }
+.ad-badge.red    { background: var(--ad-danger-dim); color: var(--ad-danger); border: 1px solid rgba(248,113,113,0.25); }
+.ad-badge.gray   { background: rgba(255,255,255,0.06); color: var(--ad-text-2); border: 1px solid var(--ad-border); }
+
+/* ── Buttons ──────────────────────────────────── */
+.ad-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--ad-radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ad-transition);
+  border: none;
+  white-space: nowrap;
+}
+
+.ad-btn.primary {
+  background: var(--ad-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
+}
+.ad-btn.primary:hover { 
+  background: var(--ad-primary-dark); 
+  box-shadow: 0 6px 16px rgba(74, 222, 128, 0.3);
+}
+
+.ad-btn.ghost {
+  background: var(--ad-surface-2);
+  color: var(--ad-text-2);
+  border: 1px solid var(--ad-border);
+}
+.ad-btn.ghost:hover { color: var(--ad-text-1); border-color: rgba(255,255,255,0.15); }
+
+.ad-btn.danger {
+  background: var(--ad-danger-dim);
+  color: var(--ad-danger);
+  border: 1px solid rgba(248,113,113,0.25);
+}
+.ad-btn.danger:hover { background: rgba(248,113,113,0.2); }
+
+.ad-btn.icon-only {
+  padding: 8px;
+  border-radius: var(--ad-radius-sm);
+}
+
+/* ── Modal ────────────────────────────────────── */
+.ad-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ad-modal {
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  border-radius: var(--ad-radius);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--ad-shadow);
+}
+
+.ad-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--ad-border);
+}
+
+.ad-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ad-text-1);
+}
+
+.ad-modal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ad-form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ad-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.ad-form-group input,
+.ad-form-group select,
+.ad-form-group textarea,
+.admin-input {
+  width: 100%;
+  background: var(--ad-surface-2);
+  border: 1px solid var(--ad-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--ad-text-1);
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: all var(--ad-transition);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.ad-form-group input::placeholder,
+.ad-form-group textarea::placeholder,
+.admin-input::placeholder { 
+  color: var(--ad-text-3); 
+  font-weight: 400;
+}
+
+.ad-form-group input:focus,
+.ad-form-group select:focus,
+.ad-form-group textarea:focus,
+.admin-input:focus {
+  border-color: var(--ad-primary);
+  background: var(--ad-surface);
+  box-shadow: 0 0 0 4px var(--ad-primary-dim);
+  transform: translateY(-1px);
+}
+
+.ad-form-group select option { background: var(--ad-surface); }
+
+.ad-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--ad-border);
+}
+
+/* ── Empty State ──────────────────────────────── */
+.admin-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  color: var(--ad-text-3);
+  gap: 12px;
+}
+
+.admin-empty p { font-size: 14px; }
+
+/* ── Loading spinner ──────────────────────────── */
+.admin-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--ad-text-3);
+  font-size: 14px;
+  gap: 10px;
+}
+/* ── Broadcast Notifications ──────────────────── */
+.broadcast-card {
+  max-width: 800px;
+}
+
+.broadcast-info {
+  display: flex;
+  gap: 12px;
+  background: var(--ad-accent-dim);
+  color: var(--ad-accent);
+  padding: 16px;
+  border-radius: var(--ad-radius-sm);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  margin-bottom: 24px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: var(--ad-radius-sm);
+  margin-bottom: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideDown 0.3s ease;
+}
+
+.admin-alert.success { background: var(--ad-primary-dim); color: var(--ad-primary); border: 1px solid rgba(74, 222, 128, 0.2); }
+.admin-alert.error { background: var(--ad-danger-dim); color: var(--ad-danger); border: 1px solid rgba(248, 113, 113, 0.2); }
+
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.broadcast-preview {
+  margin-top: 40px;
+  max-width: 800px;
+}
+
+.broadcast-preview h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ad-text-3);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.notification-preview-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  border-radius: var(--ad-radius);
+  max-width: 400px;
+  box-shadow: var(--ad-shadow);
+}
+
+.preview-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-input-with-icon svg {
+  position: absolute;
+  left: 14px;
+  color: var(--ad-text-3);
+  pointer-events: none;
+  transition: color var(--ad-transition);
+}
+
+.admin-input-with-icon .admin-input {
+  padding-left: 42px;
+}
+
+.admin-input-with-icon:focus-within svg {
+  color: var(--ad-primary);
+}
+
+.field-note {
+  display: block;
+  font-size: 11px;
+  color: var(--ad-text-3);
+  margin-top: 6px;
+}
+
+/* ── Responsive ─────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+    width: 260px;
+    box-shadow: 20px 0 50px rgba(0,0,0,0.5);
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .admin-main {
+    margin-left: 0;
+  }
+
+  .admin-topbar {
+    padding: 16px 20px;
+  }
+
+  .admin-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .admin-stat-card {
+    padding: 16px;
+  }
+
+  .admin-stat-value {
+    font-size: 22px;
+  }
+
+  .admin-topbar-breadcrumb {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-topbar-title {
+    font-size: 16px;
+  }
+
+  .admin-user-chip {
+    padding: 4px 8px 4px 4px;
+    max-width: 120px;
+  }
+  
+  .admin-user-chip span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-user-avatar {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ── Sidebar Overlay ── */
+.admin-sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.admin-sidebar-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ── Menu Toggle Button ── */
+.admin-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--ad-surface-2);
+  border: 1px solid var(--ad-border);
+  color: var(--ad-text-2);
+  cursor: pointer;
+  margin-right: 12px;
+  transition: all 0.2s ease;
+}
+
+.admin-menu-toggle:hover {
+  background: var(--ad-primary-dim);
+  color: var(--ad-primary);
+}
+
+@media (max-width: 1024px) {
+  .admin-menu-toggle {
+    display: flex;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   Admin — Light Theme Overrides
+   ══════════════════════════════════════════════ */
+[data-theme="light"] {
+  --ad-bg: #f0f4f1;
+  --ad-surface: #ffffff;
+  --ad-surface-2: #f4f7f5;
+  --ad-border: rgba(0, 0, 0, 0.08);
+  --ad-primary: #16a34a;
+  --ad-primary-dim: rgba(22, 163, 74, 0.10);
+  --ad-primary-dark: #15803d;
+  --ad-accent: #0284c7;
+  --ad-accent-dim: rgba(2, 132, 199, 0.10);
+  --ad-danger: #dc2626;
+  --ad-danger-dim: rgba(220, 38, 38, 0.10);
+  --ad-warning: #d97706;
+  --ad-warning-dim: rgba(217, 119, 6, 0.10);
+  --ad-text-1: #111827;
+  --ad-text-2: #374151;
+  --ad-text-3: #9ca3af;
+  --ad-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --ad-glow: 0 0 20px rgba(22, 163, 74, 0.10);
+}
+
+[data-theme="light"] .admin-root {
+  background: var(--ad-bg);
+  color: var(--ad-text-1);
+}
+
+[data-theme="light"] .admin-sidebar {
+  background: var(--ad-surface);
+  border-right-color: var(--ad-border);
+}
+
+[data-theme="light"] .admin-topbar {
+  background: var(--ad-surface);
+  border-bottom-color: var(--ad-border);
+}
+
+[data-theme="light"] table.admin-table th {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="light"] .admin-stat-card:hover {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .ad-badge.gray {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: var(--ad-border);
+}
+
+[data-theme="light"] .ad-btn.ghost {
+  background: var(--ad-surface-2);
+  color: var(--ad-text-2);
+  border-color: var(--ad-border);
+}
+
+[data-theme="light"] .ad-btn.ghost:hover {
+  color: var(--ad-text-1);
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="light"] .admin-sidebar-overlay {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .ad-modal-overlay {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] .admin-menu-toggle {
+  background: var(--ad-surface-2);
+  border-color: var(--ad-border);
+  color: var(--ad-text-2);
+}
+
+[data-theme="light"] .admin-menu-toggle:hover {
+  background: var(--ad-primary-dim);
+  color: var(--ad-primary);
+}
+
+/* ── Theme Toggle Button (Admin) ───────────────── */
+.admin-theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ad-radius-sm);
+  background: var(--ad-surface-2);
+  border: 1px solid var(--ad-border);
+  color: var(--ad-text-2);
+  cursor: pointer;
+  transition: all var(--ad-transition);
+  flex-shrink: 0;
+}
+
+.admin-theme-toggle:hover {
+  background: var(--ad-primary-dim);
+  color: var(--ad-primary);
+  border-color: rgba(74, 222, 128, 0.3);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.15);
+}
+
+/* In dark mode show warm yellow glow on hover */
+:root .admin-theme-toggle:hover {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--ad-warning);
+  border-color: rgba(251, 191, 36, 0.3);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.15);
+}
+
+/* In light mode — cool blue/green tones */
+[data-theme="light"] .admin-theme-toggle:hover {
+  background: var(--ad-primary-dim);
+  color: var(--ad-primary);
+  border-color: rgba(22, 163, 74, 0.3);
+  box-shadow: 0 0 12px rgba(22, 163, 74, 0.12);
+}

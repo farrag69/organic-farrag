@@ -1,0 +1,87 @@
+.npd-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 20, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1200;
+}
+
+.npd-dialog {
+  width: min(460px, 100%);
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(18, 38, 28, 0.2);
+  border: 1px solid rgba(76, 175, 125, 0.15);
+}
+
+.npd-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(76, 175, 125, 0.12);
+  color: #2d7a52;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.npd-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin-bottom: 10px;
+}
+
+.npd-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.npd-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.npd-primary,
+.npd-secondary {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.npd-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.npd-secondary {
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+@media (max-width: 640px) {
+  .npd-dialog {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .npd-actions {
+    flex-direction: column-reverse;
+  }
+
+  .npd-primary,
+  .npd-secondary {
+    width: 100%;
+  }
+}
